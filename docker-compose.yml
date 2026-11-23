@@ -9,31 +9,11 @@ services:
     restart: always
     networks:
       - simontoran-network
-    depends_on:
-      - simontoran-db
     volumes:
       - simontoran-uploads:/var/www/html/uploads
 
-  simontoran-db:
-    build:
-      context: .
-      dockerfile: Dockerfile.db
-    container_name: simontoran-mariadb
-    environment:
-      MYSQL_ROOT_PASSWORD: Kominfo@1234!@
-      MYSQL_DATABASE: simontoran_muaraenim
-      MYSQL_USER: simontoran_user
-      MYSQL_PASSWORD: Kominfo@1234!@
-    volumes:
-      - simontoran-db-data:/var/lib/mysql
-    restart: always
-    networks:
-      - simontoran-network
-
 volumes:
-  simontoran-db-data:
   simontoran-uploads:
-
 
 networks:
   simontoran-network:
